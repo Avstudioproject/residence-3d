@@ -128,7 +128,8 @@ if (!window.THREE || !THREE.OrbitControls || !THREE.CSS2DRenderer) {
 
 // ---------- setup ----------
 const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const TOUCH = matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, TOUCH ? 1.5 : 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputEncoding = THREE.sRGBEncoding;
@@ -786,7 +787,7 @@ scene.traverse(o => {
 // ---------- light ----------
 const hemi = new THREE.HemisphereLight(0xe2ecf6, 0x6b604c, .65); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 1.7);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.castShadow = true; sun.shadow.mapSize.set(TOUCH ? 1024 : 2048, TOUCH ? 1024 : 2048);
 Object.assign(sun.shadow.camera, {left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 90});
 sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
 scene.add(sun, sun.target);
@@ -1007,9 +1008,13 @@ sbox.addEventListener('click', e => { const b = e.target.closest('button[data-s]
 
 const ro = new ResizeObserver(() => {
   const w = V.clientWidth, h = V.clientHeight;
-  renderer.setSize(w, h); lr.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h); lr.setSize(w, h); camera.aspect = w / h;
+  // keep the side-to-side view wide on tall phone screens so the whole house fits
+  camera.fov = camera.aspect < 1.2 ? Math.min(72, 2 * Math.atan(Math.tan(20 * Math.PI / 180) * 1.2 / camera.aspect) * 180 / Math.PI) : 40;
+  camera.updateProjectionMatrix();
 });
 ro.observe(V);
+if (TOUCH) document.querySelector('.hint').textContent = 'Drag to orbit · pinch to zoom · two-finger drag to pan';
 
 let first = true;
 renderer.setAnimationLoop(now => {
