@@ -70,6 +70,11 @@ details[open]>summary{margin-bottom:10px}
   #view{position:sticky;top:0;z-index:3;height:50vh;height:50svh;min-height:300px;box-shadow:0 6px 16px rgba(23,25,28,.18)}
   aside{border-left:0;padding-bottom:40px}
 }
+/* embed mode: the live portfolio shows the model full-screen behind its story */
+body.embed{display:block;height:100vh;height:100svh;overflow:hidden;background:#17191c}
+body.embed header,body.embed aside,body.embed .hint,body.embed #cap{display:none!important}
+body.embed main{display:block;height:100%}
+body.embed #view{position:fixed!important;inset:0;height:100%!important;min-height:0;box-shadow:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1090,7 +1095,8 @@ if (matchMedia('(min-width: 821px)').matches) document.getElementById('matbox').
 // ---------- performance: draw only when something changes ----------
 // Shadows are recomputed only when the sun, view or style changes, not while orbiting.
 renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-let dirty = 3, sig = '';
+let dirty = 3, sig = '', shadowWant = false, shadowAt = 0;
+const EMBED = new URLSearchParams(location.search).has('embed');
 const kick = () => { dirty = Math.max(dirty, 3); };
 ['click', 'input', 'change'].forEach(ev => document.addEventListener(ev, kick, true));
 new ResizeObserver(kick).observe(V);
@@ -1106,6 +1112,43 @@ function adapt(now) {
   }
 }
 
+// ---------- embed mode: the live portfolio drives the model by postMessage ----------
+// The page that holds this one in an iframe sends {type:'r3d', b, cam, time, style, preset}; b says how far
+// each part of the house is built (0 to 1), so the house assembles as the visitor scrolls.
+if (EMBED) {
+  document.body.classList.add('embed');
+  controls.enabled = false; controls.enableDamping = false;
+  const grow = (g, base, s) => { s = Math.min(1, Math.max(0, s || 0)); g.visible = s > .002; g.scale.y = Math.max(s, .002); g.position.y = base * (1 - g.scale.y); };
+  let bk = '', pre = null, shift = '';
+  // frame the house off-centre so the portfolio's text cards sit beside it, not over it
+  const frameShift = () => { const [sx, sy] = shift ? shift.split(',').map(Number) : [0, 0], w = V.clientWidth, hh = V.clientHeight;
+    if (sx || sy) camera.setViewOffset(w, hh, -w * sx, -hh * sy, w, hh); else camera.clearViewOffset(); camera.updateProjectionMatrix(); kick(); };
+  new ResizeObserver(() => setTimeout(frameShift)).observe(V);
+  addEventListener('message', e => {
+    const d = e.data; if (!d || d.type !== 'r3d') return;
+    let restyled = false;
+    if (d.style && d.style !== state.style) { setStyle(d.style, false); restyled = true; }
+    if (d.preset !== undefined && (d.preset !== pre || restyled)) {
+      pre = d.preset; if (pre != null && PRESETS[pre]) Object.entries(PRESETS[pre][1]).forEach(([k, i]) => applyMat(k, i));
+    }
+    if (d.time != null && Math.abs(d.time - state.time) > .005) setTime(d.time);
+    if (d.b) {
+      const b = d.b, k = JSON.stringify(b);
+      if (k !== bk) {
+        bk = k;
+        grow(G.gf, 0, b.gf); grow(G.gfi, .3, b.gfi); grow(G.s2, 3.1, b.s2); grow(G.f2, 3.3, b.f2); grow(G.f2i, 3.3, b.f2i); grow(G.plant, 0, b.plant);
+        const r = Math.min(1, Math.max(0, b.roof || 0)); G.roof.visible = r > .002; G.roof.position.y = 9 * (1 - r) ** 2;
+        LG.forEach(o => o.visible = !!b.lg); L2.forEach(o => o.visible = !!b.l2);
+        shadowWant = true;
+      }
+    }
+    if (d.shift !== undefined && String(d.shift) !== shift) { shift = String(d.shift); frameShift(); }
+    if (d.cam) { camera.position.set(...d.cam[0]); controls.target.set(...d.cam[1]); camera.lookAt(controls.target); }
+    kick();
+  });
+  try { parent.postMessage({type: 'r3d-ready'}, '*'); } catch (e) {}
+}
+
 let first = true;
 renderer.setAnimationLoop(now => {
   if (tw) {
@@ -1116,7 +1159,10 @@ renderer.setAnimationLoop(now => {
   tourTick(now);
   const moved = controls.update();
   const s = [state.view, state.time, state.style, state.scheme, DG.visible].join();
-  if (s !== sig) { sig = s; renderer.shadowMap.needsUpdate = true; kick(); }
+  if (s !== sig) { sig = s; if (EMBED) shadowWant = true; else renderer.shadowMap.needsUpdate = true; kick(); }
+  // embedded in the scrolling portfolio the scene changes every frame, so shadows refresh a few times a second
+  if (shadowWant && now - shadowAt > 220) { shadowWant = false; shadowAt = now; renderer.shadowMap.needsUpdate = true; kick(); }
+  if (shadowWant) kick();
   if (!(moved || tw || tour || dirty > 0)) { last = 0; return; }
   if (dirty > 0) dirty--;
   if (last) adapt(now); else last = now;

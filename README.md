@@ -4,6 +4,8 @@ An interactive 3D model of a two-storey house on a 10 × 15 m lot, built from th
 
 **Live site:** https://avstudioproject.github.io/residence-3d/
 
+**Live portfolio (builds as you scroll):** https://avstudioproject.github.io/residence-3d/live.html
+
 ## What you can do
 
 - Orbit, zoom and pan around the house
