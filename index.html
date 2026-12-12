@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two-storey residence 3D</title>
-<meta name="claude:search" content="An interactive 3D model of a modern two-storey house on a 10 by 15 metre lot, built from architectural floor plans and a pencil perspective sketch. Orbit around the house, cut away the roof to see the second floor or ground floor with room labels, switch between two facade schemes, drag a time-of-day slider from sunrise to night, show the plan dimensions, play a captioned guided tour from the street through the rooms, and repaint walls, cladding, timber, roof and window frames with material presets. Clients can switch the same plan between architectural styles such as minimalist, contemporary, midcentury modern, industrial, cottage, colonial, Mediterranean, craftsman, ranch and Tudor. Furnished rooms, cars, trees, people and neighbouring houses give it a lifelike scale. Works like an architectural visualisation or massing model viewer.">
+<meta name="claude:search" content="An interactive 3D model of a modern two-storey house on a 10 by 15 metre lot, built from architectural floor plans and a pencil perspective sketch. Orbit around the house, cut away the roof to see the second floor or ground floor with room labels, switch between two facade schemes, drag a time-of-day slider from sunrise to night, show the plan dimensions, play a captioned guided tour from the street through the rooms, and repaint walls, cladding, timber, roof and window frames with material presets. Clients can switch the same plan between architectural styles such as minimalist, contemporary, midcentury modern, industrial, cottage, colonial, Mediterranean, craftsman, ranch and Tudor. Furnished rooms, cars, trees and people give it a lifelike scale. Works like an architectural visualisation or massing model viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -289,10 +289,10 @@ function wall(g, o, c1, c2, fix, y0, h, ops = [], m = M.wall, t = .15) {
   });
   seg(cur, c2, y0, y0 + h);
 }
-// vertical timber slats on a wall face that looks toward the street (face = py of the wall's front surface)
+// horizontal timber louvres on a wall face that looks toward the street, as drawn in perspective scheme 2-C
 function slats(px1, px2, face, y0, y1, g) {
   pb(px1, px2, face - .03, face, y0, y1, M.dark, g);
-  for (let x = px1 + .025; x < px2 - .04; x += .1) pb(x, x + .055, face - .09, face - .03, y0, y1, M.wood, g);
+  for (let y = y0 + .04; y < y1 - .05; y += .13) pb(px1, px2, face - .09, face - .03, y, y + .07, M.wood, g);
 }
 function lab(text, px, py, y, list, g) {
   const el = document.createElement('div'); el.className = 'lab'; el.textContent = text;
@@ -536,6 +536,7 @@ const LG = [], L2 = [];
   pb(4.6, 5.25, 3.0, 3.3, y, ry5, M.stone, a);         // stone-clad pier rising into the roof
   pb(4.85, 5.0, 2.9, 3.0, 4.4, 4.8, M.dark, a); pb(4.87, 4.98, 2.88, 2.9, 4.45, 4.75, M.lamp, a);
   slats(8.2, 9.95, 3.225, y, 6.1, a);
+  slats(.2, .6, 3.575, y, 6.1, a);                     // louvre strip at the left edge, as in sketch 2-C
   const b = fgroup(g, '1c');
   pb(4.6, 5.25, 3.15, 3.3, y, 6.1, M.grey, b);
 
@@ -629,18 +630,7 @@ function shrub(px, py, s) {
   b.position.set(X(px), s * .6, Z(py)); b.scale.set(s, s * .75, s); b.rotation.y = rnd() * 6; b.castShadow = b.receiveShadow = true; G.site.add(b);
 }
 palm(.8, 1.0, 6.4, .06); palm(1.5, 2.1, 5.2, -.09); palm(.55, 2.8, 4.3, .12);
-tree(13.6, 2.2, 1.0); tree(-5.5, 2.2, 1.0); tree(2.0, 14.0, .8); tree(7.0, 19.5, 1.3); tree(-3.5, 18.5, 1.2); tree(17.5, 18.0, 1.1);
-// neighbouring houses, kept plain so the design stays the focus
-{
-  const s = G.site;
-  pb(-9.5, -1.2, 4.5, 14, 0, 3.0, M.nb, s); pb(-9.8, -.9, 4.2, 14.3, 3.0, 3.2, M.nbRoof, s);
-  pb(-8.3, -6.3, 4.44, 4.5, .9, 2.2, M.glass, s); pb(-4.6, -3.7, 4.44, 4.5, 0, 2.1, M.door, s); pb(-3.0, -1.8, 4.44, 4.5, .9, 2.2, M.glass, s);
-  pb(-10, -.15, 0, .15, 0, 1.2, M.nb, s);
-  pb(11.2, 19.5, 5, 14, 0, 6.2, M.nb, s); pb(11.0, 19.7, 4.7, 14.3, 6.2, 6.4, M.nbRoof, s);
-  pb(12.0, 14.5, 4.94, 5.0, .9, 2.3, M.glass, s); pb(15.5, 16.4, 4.94, 5.0, 0, 2.2, M.door, s);
-  pb(12.0, 14.0, 4.94, 5.0, 4.0, 5.4, M.glass, s); pb(15.0, 18.5, 4.94, 5.0, 4.0, 5.4, M.glass, s);
-  pb(10.15, 20, 0, .15, 0, 1.2, M.nb, s); pb(-10, 20, 15.0, 15.15, 0, 2.2, M.nb, s);
-}
+tree(2.0, 14.0, .8);   // only planting inside the lot, so the plan stays the focus
 // scale figures
 person(2.0, -.85, .1, -Math.PI / 2, M.cloth3, M.cloth2, G.plant);
 person(3.75, 3.3, .3, Math.PI, M.cloth4, M.cloth1, G.plant);
@@ -649,6 +639,14 @@ for (let x = .5; x < 3.1; x += .45) shrub(x, 3.4 + rnd() * .2, .3 + rnd() * .15)
 [[2.6, .6], [2.9, 1.3], [2.2, 2.9]].forEach(([x, z]) => shrub(x, z, .35));
 for (let x = 4.7; x < 7.7; x += .6) shrub(x, 14.6, .3);
 
+// projecting slabs drawn in perspective scheme 2-C: a canopy over the living window at
+// second-floor level and an eave over the upper windows, each with small downlights
+{
+  pb(.1, 2.8, 3.0, 3.725, 3.1, 3.3, M.wall, G.s2);
+  [.7, 1.5, 2.3].forEach(x => pb(x - .06, x + .06, 3.25, 3.37, 3.08, 3.1, M.lamp, G.s2));
+  pb(.1, 4.6, 2.85, 3.575, 6.1, 6.3, M.wall, G.mod);
+  [.7, 1.6, 2.5, 3.4, 4.2].forEach(x => pb(x - .06, x + .06, 3.1, 3.22, 6.08, 6.1, M.lamp, G.mod));
+}
 // ---------- architectural styles ----------
 const shingleDraw = (c, w, h) => { c.fillStyle = '#6d6d6d'; c.fillRect(0, 0, w, h);
   for (let r = 0; r * 24 < h; r++) for (let x = (r % 2) * -16; x < w; x += 32) { const v = 185 + rnd() * 45 | 0; c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(x + 1, r * 24 + 1, 30, 21); } };
