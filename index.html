@@ -1016,6 +1016,63 @@ const ro = new ResizeObserver(() => {
 ro.observe(V);
 if (TOUCH) document.querySelector('.hint').textContent = 'Drag to orbit · pinch to zoom · two-finger drag to pan';
 
+// ---------- performance: merge static meshes ----------
+// Every show/hide in this page acts on a whole group, so the meshes inside each such group can be
+// merged into one mesh per material. This cuts thousands of draw calls to a few hundred.
+{
+  scene.updateMatrixWorld(true);
+  const bounds = new Set([scene, ...Object.values(G), DG, ...Object.values(RG), ...facade.map(f => f.g)]);
+  Object.values(F).forEach(o => Object.values(o).forEach(g => bounds.add(g)));
+  const inv = new THREE.Matrix4(), m = new THREE.Matrix4();
+  bounds.forEach(B => {
+    const buckets = new Map();
+    const walk = o => o.children.forEach(c => {
+      if (bounds.has(c) || !c.visible) return;
+      const mt = c.material;
+      if (c.isMesh && !c.isInstancedMesh && c.children.length === 0 && mt && !Array.isArray(mt) && !mt.transparent && !mt.isShaderMaterial
+          && ['position', 'normal', 'uv'].every(a => c.geometry.attributes[a]) && Object.keys(c.geometry.attributes).length === 3) {
+        const k = mt.uuid + c.castShadow + c.receiveShadow;
+        if (!buckets.has(k)) buckets.set(k, []);
+        buckets.get(k).push(c);
+      } else if (!c.isMesh) walk(c);
+    });
+    walk(B);
+    inv.copy(B.matrixWorld).invert();
+    buckets.forEach(list => {
+      if (list.length < 2) return;
+      const parts = list.map(c => { const g = c.geometry.index ? c.geometry.toNonIndexed() : c.geometry.clone(); g.applyMatrix4(m.multiplyMatrices(inv, c.matrixWorld)); return g; });
+      const n = parts.reduce((s, g) => s + g.attributes.position.count, 0), out = new THREE.BufferGeometry();
+      ['position', 'normal', 'uv'].forEach(a => {
+        const size = a === 'uv' ? 2 : 3, arr = new Float32Array(n * size); let off = 0;
+        parts.forEach(g => { arr.set(g.attributes[a].array, off); off += g.attributes[a].array.length; });
+        out.setAttribute(a, new THREE.BufferAttribute(arr, size));
+      });
+      out.computeBoundingSphere(); parts.forEach(g => g.dispose());
+      const me = new THREE.Mesh(out, list[0].material); me.castShadow = list[0].castShadow; me.receiveShadow = list[0].receiveShadow;
+      list.forEach(c => c.parent.remove(c)); B.add(me);
+    });
+  });
+}
+
+// ---------- performance: draw only when something changes ----------
+// Shadows are recomputed only when the sun, view or style changes, not while orbiting.
+renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
+let dirty = 3, sig = '';
+const kick = () => { dirty = Math.max(dirty, 3); };
+['click', 'input', 'change'].forEach(ev => document.addEventListener(ev, kick, true));
+new ResizeObserver(kick).observe(V);
+// on slow phones, step the resolution down until it runs smoothly
+const DPR = [Math.min(devicePixelRatio, TOUCH ? 1.5 : 2), 1.25, 1, .85].filter((v, i, a) => i === 0 || v < a[0]);
+let dprStep = 0, slow = 0, last = 0, lastDrop = 0;
+function adapt(now) {
+  const dt = now - last; last = now;
+  if (dt > 0 && dt < 200) slow = slow * .9 + (dt > 34 ? 1 : 0) * .1;  // share of recent frames below ~30 fps
+  if (slow > .6 && dprStep < DPR.length - 1 && now - lastDrop > 1500) {
+    dprStep++; lastDrop = now; slow = 0;
+    renderer.setPixelRatio(DPR[dprStep]); renderer.setSize(V.clientWidth, V.clientHeight);
+  }
+}
+
 let first = true;
 renderer.setAnimationLoop(now => {
   if (tw) {
@@ -1024,7 +1081,12 @@ renderer.setAnimationLoop(now => {
     if (u >= 1) tw = null;
   }
   tourTick(now);
-  controls.update();
+  const moved = controls.update();
+  const s = [state.view, state.time, state.style, state.scheme, DG.visible].join();
+  if (s !== sig) { sig = s; renderer.shadowMap.needsUpdate = true; kick(); }
+  if (!(moved || tw || tour || dirty > 0)) { last = 0; return; }
+  if (dirty > 0) dirty--;
+  if (last) adapt(now); else last = now;
   renderer.render(scene, camera); lr.render(scene, camera);
   if (first) { first = false; document.getElementById('load').remove(); }
 });
