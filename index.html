@@ -133,7 +133,7 @@ details[open]>summary{margin-bottom:10px}
     </div>
     <dl>
       <dt>Ground floor</dt><dd>Living, dining, kitchen with nook, den, bath, lanai, service laundry, 2-car garage</dd>
-      <dt>Second floor</dt><dd>Master bedroom with walk-in closet and bath, bedrooms 1 and 2, shared bath, balcony, double-height opening over living</dd>
+      <dt>Second floor</dt><dd>Master bedroom with walk-in closet and its own bath, bedrooms 1 and 2, shared bath, balcony, double-height opening over living</dd>
       <dt>Roof</dt><dd>Flat parapet roof on the left, single-slope roof rising over the garage side</dd>
     </dl>
     <p class="note">Plan dimensions are read from the drawings. Floor-to-floor height (3.0 m), roof pitch, finishes and furniture are assumed, and the sun path assumes the street faces south, so treat this as a massing and design study rather than a construction model.</p>
@@ -381,7 +381,7 @@ const streetL = [];
   pb(-40, 50, -1.7, 0, 0, .1, M.walk, s);                     // sidewalk
   for (let x = -38; x < 50; x += 3) pb(x, x + .08, -5.4, -5.3, .01, .015, M.lamp, s); // lane marks
   pb(4.45, 9.95, -1.7, .35, .1, .14, pav(4, 1.4), s);          // driveway apron
-  pb(4.45, 9.95, .35, 7.4, 0, .1, pav(4, 5), s);               // garage floor
+  pb(4.45, 9.95, .35, 5.5, 0, .1, pav(4, 3.6), s);              // garage floor, 5.5 m deep per A-2
   pb(9.95, 10.15, 0, 15, 0, 3.4, M.bwall, s);                  // right boundary wall (tall, per sketch)
   pb(-.15, .05, 0, 15, 0, 2.2, M.bwall, s);                    // left firewall / boundary
   pb(-.15, 10.15, 14.95, 15.15, 0, 2.2, M.bwall, s);           // rear boundary
@@ -400,17 +400,18 @@ const streetL = [];
 {
   const g = G.gf, y = g0, h = gh;
   pb(.25, 4.45, 3.8, 12.9, 0, y, M.tile, g);
-  pb(4.45, 7.85, 7.4, 12.9, 0, y, M.tile, g);
-  pb(7.85, 9.95, 7.4, 12.9, 0, .25, M.floor, g);   // lanai
+  pb(4.45, 7.85, 5.5, 12.9, 0, y, M.tile, g);
+  pb(7.85, 9.95, 5.5, 9.3, 0, .25, M.floor, g);    // lanai beside the dining room
+  for (let z = 9.7; z < 14.6; z += .75) pb(8.45, 9.45, z, z + .45, 0, .13, M.floor, g); // stepping stones along the side
   pb(4.45, 7.85, 12.9, 14.95, 0, .18, M.floor, g); // service / laundry
   pb(3.2, 4.45, 2.75, 3.8, 0, y, M.floor, g);       // porch
   pb(3.2, 4.45, 2.4, 2.75, 0, .17, M.floor, g);     // step
 
   wall(g, 'y', 3.8, 12.9, .25, y, h);                                        // left firewall
   wall(g, 'x', .25, 4.45, 3.8, y, h, [op(.65, 2.95, .45, 2.55), op(3.4, 4.3, 0, 2.4, 'd')]); // living front + door
-  wall(g, 'y', 3.8, 7.4, 4.45, y, h);                                       // living | garage
-  wall(g, 'x', 4.45, 7.85, 7.4, y, h, [op(5.6, 6.5, 0, 2.2, 'd')]);           // dining | garage
-  wall(g, 'y', 7.4, 12.9, 7.85, y, h, [op(8.0, 10.4, 0, 2.4, 'g'), op(10.9, 12.5, 1.0, 2.25)]); // to lanai
+  wall(g, 'y', 3.8, 7.3, 4.45, y, h, [op(6.1, 7.3, 0, 2.4, 'o')]);           // living | garage, 1200 opening to dining
+  wall(g, 'x', 4.45, 7.85, 5.5, y, h, [op(5.9, 7.1, .9, 2.1)]);              // dining | garage, window W1
+  wall(g, 'y', 5.5, 12.9, 7.85, y, h, [op(7.6, 9.2, 0, 2.4, 'g'), op(10.3, 11.9, 1.0, 2.25)]); // to lanai: door D2, kitchen window W8
   wall(g, 'x', .25, 4.45, 12.9, y, h, [op(1.0, 3.2, .9, 2.3)]);              // den back
   wall(g, 'x', 4.45, 7.85, 12.9, y, h, [op(4.7, 5.5, 0, 2.2, 'd'), op(6.0, 7.5, 1.1, 2.25)]); // kitchen back
   wall(g, 'y', 9.7, 12.9, 4.45, y, h, [], M.inner, .1);                       // den | kitchen
@@ -419,7 +420,7 @@ const streetL = [];
   wall(g, 'y', 7.3, 9.7, 1.3, y, h, [], M.inner, .1);
 
   // columns
-  [[9.85, .35], [9.85, 3.8], [9.85, 7.4], [9.85, 10.2], [9.85, 12.9]].forEach(([x, z]) => pb(x - .15, x + .15, z - .15, z + .15, 0, 3.1, M.wall, g));
+  [[9.85, .35], [9.85, 1.85], [9.85, 3.6], [9.85, 5.5], [9.85, 7.3], [9.85, 9.3], [9.85, 12.9]].forEach(([x, z]) => pb(x - .15, x + .15, z - .15, z + .15, 0, 3.1, M.wall, g));
 
   // U-shaped stair: 16 risers of 187.5 mm from 0.3 to 3.3
   const r = 3.0 / 16, st = new THREE.Group(); g.add(st);
@@ -453,11 +454,11 @@ const LG = [], L2 = [];
   rb(4.0, 4.4, 4.5, 6.5, y, y + .45, .02, M.wood2, g); pb(4.34, 4.37, 4.9, 6.1, y + .95, y + 1.65, M.dark, g);
   armchair(3.3, 7.0, y, Math.PI, g); floorLamp(.6, 4.25, y, g); plant(3.95, 7.05, y, 1.1, g); plant(.6, 6.95, y, .9, g);
   // dining
-  rb(5.35, 6.95, 8.2, 9.1, y + .72, y + .76, .02, M.wood2, g);
-  [[5.45, 8.3], [6.85, 8.3], [5.45, 9.0], [6.85, 9.0]].forEach(([x, z]) => pb(x - .025, x + .025, z - .025, z + .025, y, y + .72, M.dark, g));
-  [5.65, 6.15, 6.65].forEach(x => { chair(x, 7.92, y, 0, g); chair(x, 9.38, y, Math.PI, g); });
-  [5.8, 6.5].forEach(x => { cyl(x, 8.65, .006, .006, y + 1.8, 3.1, M.dark, g, 6); cyl(x, 8.65, .1, .22, y + 1.62, y + 1.82, M.shade, g); });
-  cyl(6.15, 8.65, .12, .09, y + .76, y + .86, M.ceramic, g);
+  rb(5.35, 6.95, 7.3, 8.2, y + .72, y + .76, .02, M.wood2, g);
+  [[5.45, 7.4], [6.85, 7.4], [5.45, 8.1], [6.85, 8.1]].forEach(([x, z]) => pb(x - .025, x + .025, z - .025, z + .025, y, y + .72, M.dark, g));
+  [5.65, 6.15, 6.65].forEach(x => { chair(x, 7.02, y, 0, g); chair(x, 8.48, y, Math.PI, g); });
+  [5.8, 6.5].forEach(x => { cyl(x, 7.75, .006, .006, y + 1.8, 3.1, M.dark, g, 6); cyl(x, 7.75, .1, .22, y + 1.62, y + 1.82, M.shade, g); });
+  cyl(6.15, 7.75, .12, .09, y + .76, y + .86, M.ceramic, g);
   // kitchen
   pb(4.55, 5.15, 10.0, 12.0, y, y + .86, M.cab, g); pb(4.52, 5.2, 10.0, 12.0, y + .86, y + .9, M.top, g);
   for (let z = 10.5; z < 12; z += .5) pb(5.15, 5.16, z - .005, z + .005, y + .06, y + .82, M.dark, g);
@@ -474,9 +475,9 @@ const LG = [], L2 = [];
   toilet(.8, 9.35, y, Math.PI, g);
   rb(.3, .75, 7.75, 8.55, y, y + .82, .02, M.cab, g); rb(.3, .8, 7.72, 8.58, y + .82, y + .86, .01, M.ceramic, g); pb(.33, .35, 7.8, 8.5, y + 1.1, y + 1.8, M.glass, g);
   // lanai, laundry, garden
-  cyl(8.8, 9.8, .45, .45, .95, .99, M.wood2, g, 32); cyl(8.8, 9.8, .05, .05, .25, .95, M.dark, g, 8);
-  chair(8.2, 9.8, .25, -Math.PI / 2, g); chair(9.4, 9.8, .25, Math.PI / 2, g);
-  plant(8.2, 12.5, .25, 1.2, g); plant(9.5, 7.9, .25, 1, g);
+  cyl(8.9, 7.2, .45, .45, .95, .99, M.wood2, g, 32); cyl(8.9, 7.2, .05, .05, .25, .95, M.dark, g, 8);
+  chair(8.3, 7.2, .25, -Math.PI / 2, g); chair(9.5, 7.2, .25, Math.PI / 2, g);
+  plant(8.2, 8.95, .25, 1.2, g); plant(9.5, 5.9, .25, 1, g);
   [6.3, 7.0].forEach(x => rb(x - .3, x + .3, 14.25, 14.85, .18, 1.05, .04, M.ceramic, g));
   pb(1.3, 3.1, 14.4, 14.8, .52, .58, M.wood2, g); [1.4, 3.0].forEach(x => pb(x - .05, x + .05, 14.4, 14.8, .12, .52, M.dark, g));
   // cars
@@ -491,10 +492,10 @@ const LG = [], L2 = [];
     [-.62, .62].forEach(x => { c.put(new THREE.BoxGeometry(.38, .09, .04), M.lamp, x, .72, 2.24); c.put(new THREE.BoxGeometry(.4, .08, .04), M.tail, x, .74, -2.24); });
     c.put(new THREE.BoxGeometry(.9, .14, .03), M.dark, 0, .55, 2.25);
   };
-  car(5.95, 3.4, M.car1); car(8.5, 3.6, M.car2);
+  car(5.95, 2.9, M.car1); car(8.5, 3.0, M.car2);
 
-  [['Living', 2.0, 5.3], ['Dining', 6.15, 8.7], ['Kitchen / nook', 6.2, 11.9], ["Den's room", 2.6, 11.3], ['Bath', .8, 8.5],
-   ['Lanai', 8.9, 11.2], ['2-car garage', 7.2, 1.6], ['Porch', 3.85, 3.2], ['Service laundry', 6.1, 14.0], ['Garden', 2.2, 14.0],
+  [['Living', 2.0, 5.3], ['Dining', 6.15, 7.75], ['Kitchen / nook', 6.2, 11.9], ["Den's room", 2.6, 11.3], ['Bath', .8, 8.5],
+   ['Lanai', 8.9, 6.4], ['2-car garage', 7.2, 1.6], ['Porch', 3.85, 3.2], ['Service laundry', 6.1, 14.0], ['Garden', 2.2, 14.0],
    ['Landscape', 1.6, 1.6], ['Stair up', 2.2, 8.0]].forEach(([t, x, z]) => lab(t, x, z, 1.7, LG, g));
 }
 
@@ -502,10 +503,10 @@ const LG = [], L2 = [];
 {
   const g = G.s2, a = 3.1, b = f2;
   pb(2.8, 9.95, 3.3, 7.4, a, b, M.slab, g);
-  pb(3.0, 9.95, 7.4, 13.4, a, b, M.slab, g);
-  pb(.25, 3.0, 9.6, 13.4, a, b, M.slab, g);
+  pb(3.0, 8.6, 7.4, 12.95, a, b, M.slab, g);
+  pb(.25, 3.0, 9.6, 12.95, a, b, M.slab, g);
   pb(.25, 1.3, 7.3, 9.6, a, b, M.slab, g);
-  pb(2.8, 5.3, 2.6, 3.3, a, b, M.slab, g);       // balcony
+  pb(2.8, 4.45, 1.9, 3.3, a, b, M.slab, g);      // balcony, 1700 deep per A-2
   pb(5.3, 10.0, .2, 3.3, a + .05, b + .05, M.slab, g); // cantilevered canopy over garage
   [6.2, 7.6, 9.0].forEach(x => pb(x - .1, x + .1, 1.4, 1.6, a + .03, a + .05, M.lamp, g));
 }
@@ -513,49 +514,50 @@ const LG = [], L2 = [];
 // ---------- second floor walls ----------
 {
   const g = G.f2, y = f2, h = fh;
-  wall(g, 'y', 3.65, 13.4, .25, y, h);                                          // left firewall
+  wall(g, 'y', 3.65, 12.9, .25, y, h);                                          // left firewall
   wall(g, 'x', .25, 2.8, 3.65, y, h, [op(.55, 2.6, .3, 2.55)]);                 // open area window
   wall(g, 'y', 3.3, 3.65, 2.8, y, h);
-  wall(g, 'x', 2.8, 4.45, 3.3, y, h, [op(2.95, 4.3, 0, 2.4, 'g')]);             // hall to balcony
-  wall(g, 'x', 4.45, 9.95, 3.3, y, h, [op(5.5, 7.9, .5, 2.5)]);                 // master front
-  wall(g, 'y', 3.3, 13.4, 9.95, y, h, [op(4.3, 6.3, .9, 2.3), op(10.4, 12.4, .9, 2.3)]);
-  wall(g, 'x', .25, 9.95, 13.4, y, h, [op(1.0, 2.6, .9, 2.3), op(4.0, 4.7, 1.6, 2.3), op(6.8, 8.6, .9, 2.3)]);
-  wall(g, 'y', 3.3, 7.3, 4.45, y, h, [op(6.3, 7.1, 0, 2.2, 'd')], M.inner, .1);   // hall | master
-  wall(g, 'x', 4.45, 9.95, 7.3, y, h, [op(7.9, 8.7, 0, 2.2, 'o')], M.inner, .1);  // master | closet
-  wall(g, 'y', 7.3, 9.7, 5.6, y, h, [], M.inner, .1);                           // corridor | closet
-  wall(g, 'x', .25, 9.95, 9.7, y, h, [op(2.9, 3.5, 0, 2.2, 'd'), op(3.8, 4.4, 0, 2.2, 'd'), op(5.05, 5.55, 0, 2.2, 'o')], M.inner, .1);
-  wall(g, 'y', 9.7, 13.4, 3.6, y, h, [], M.inner, .1);
-  wall(g, 'y', 9.7, 13.4, 5.0, y, h, [], M.inner, .1);
+  wall(g, 'x', 2.8, 4.45, 3.3, y, h, [op(2.95, 4.3, 0, 2.4, 'g')]);             // hall to balcony, door D5
+  wall(g, 'x', 4.45, 8.5, 3.3, y, h, [op(5.35, 6.45, .9, 2.3), op(6.65, 7.75, .9, 2.3)]); // master front, two W5
+  wall(g, 'y', 3.3, 12.9, 8.5, y, h, [op(5.2, 6.6, .9, 2.3), op(8.2, 8.9, 1.6, 2.3), op(9.9, 10.9, .9, 2.3), op(11.6, 12.6, .9, 2.3)]); // right side: W9, W10, W9, W9
+  wall(g, 'x', .25, 8.5, 12.9, y, h, [op(1.2, 2.6, .9, 2.3), op(4.0, 4.6, 1.6, 2.3), op(6.3, 7.6, .9, 2.3)]); // rear: W5, W10, W5
+  wall(g, 'y', 3.3, 9.7, 4.45, y, h, [op(6.3, 7.1, 0, 2.2, 'd')], M.inner, .1);   // hallway | master and walk-in, door D3
+  wall(g, 'x', 4.45, 8.5, 7.3, y, h, [op(5.0, 5.9, 0, 2.2, 'o')], M.inner, .1);   // master | walk-in closet
+  wall(g, 'y', 7.3, 9.7, 6.5, y, h, [op(7.5, 8.3, 0, 2.1, 'd')], M.inner, .1);    // walk-in | master bath, door D4
+  wall(g, 'x', .25, 8.5, 9.7, y, h, [op(3.1, 4.45, 0, 2.4, 'o')], M.inner, .1);   // bedrooms front, 1300 corridor
+  wall(g, 'y', 9.7, 12.9, 3.1, y, h, [op(9.9, 10.7, 0, 2.1, 'd')], M.inner, .1);  // bedroom 1 | corridor, door D3
+  wall(g, 'x', 3.1, 5.4, 11.7, y, h, [op(3.4, 4.1, 0, 2.1, 'd')], M.inner, .1);   // corridor | shared bath, door D4
+  wall(g, 'y', 9.7, 11.7, 4.45, y, h, [op(10.6, 11.4, 0, 2.1, 'd')], M.inner, .1); // corridor | bedroom 2, door D3
+  wall(g, 'y', 11.7, 12.9, 5.4, y, h, [], M.inner, .1);                          // shared bath | bedroom 2
   // glass rails
   pb(2.78, 2.82, 3.65, 7.3, y, y + 1.0, M.rail, g); pb(2.76, 2.84, 3.65, 7.3, y + 1.0, y + 1.04, M.frame, g);
-  pb(2.8, 5.3, 2.58, 2.62, y, y + 1.05, M.rail, g); pb(2.8, 5.3, 2.56, 2.64, y + 1.05, y + 1.09, M.frame, g);
-  pb(2.78, 2.82, 2.6, 3.3, y, y + 1.05, M.rail, g); pb(5.28, 5.32, 2.6, 3.3, y, y + 1.05, M.rail, g);
+  pb(2.8, 4.45, 1.88, 1.92, y, y + 1.05, M.rail, g); pb(2.8, 4.45, 1.86, 1.94, y + 1.05, y + 1.09, M.frame, g);
+  pb(2.78, 2.82, 1.9, 3.3, y, y + 1.05, M.rail, g); pb(4.43, 4.47, 1.9, 3.3, y, y + 1.05, M.rail, g);
 
   const a = fgroup(g, '2c');
   const ry5 = 6.95 + (5.25 - 4.6) * .289;
   pb(4.6, 5.25, 3.0, 3.3, y, ry5, M.stone, a);         // stone-clad pier rising into the roof
   pb(4.85, 5.0, 2.9, 3.0, 4.4, 4.8, M.dark, a); pb(4.87, 4.98, 2.88, 2.9, 4.45, 4.75, M.lamp, a);
-  slats(8.2, 9.95, 3.225, y, 6.1, a);
+  slats(7.85, 8.575, 3.225, y, 6.1, a);
   slats(.2, .6, 3.575, y, 6.1, a);                     // louvre strip at the left edge, as in sketch 2-C
   const b = fgroup(g, '1c');
   pb(4.6, 5.25, 3.15, 3.3, y, 6.1, M.grey, b);
 
   // furniture
-  pb(.3, 3.55, 9.75, 13.35, y, y + .012, M.oak, g); pb(5.05, 9.9, 9.75, 13.35, y, y + .012, M.oak, g); pb(4.5, 9.9, 3.35, 7.25, y, y + .012, M.oak, g);
+  pb(.3, 3.05, 9.75, 12.85, y, y + .012, M.oak, g); pb(4.5, 8.45, 9.75, 12.85, y, y + .012, M.oak, g); pb(4.5, 8.45, 3.35, 7.25, y, y + .012, M.oak, g);
   const fi = G.f2i;
-  makeBed(6.1, 7.9, 7.2, 2.1, y, M.duvet2, fi); rb(5.4, 8.6, 4.2, 6.4, y, y + .012, .005, M.rug, fi);
-  armchair(8.9, 4.2, y, Math.PI / 2 + .5, fi); rb(4.55, 5.0, 4.3, 5.7, y, y + .85, .02, M.wood2, fi); plant(9.55, 6.9, y, 1, fi);
-  pb(5.8, 9.8, 9.25, 9.6, y, y + 2.1, M.wood2, fi); pb(5.8, 9.8, 9.2, 9.25, y + 1.2, y + 1.23, M.steel, fi);  // walk-in shelving + rail
-  makeBed(1.0, 2.6, 13.3, 2.1, y, M.duvet3, fi); rb(.35, .95, 9.85, 11.0, y, y + 2.1, .02, M.cab, fi);
-  makeBed(6.8, 8.4, 13.3, 2.1, y, M.duvet1, fi); plant(5.35, 13.0, y, .9, fi);
-  pb(9.3, 9.87, 10.2, 11.4, y + .72, y + .76, M.wood2, fi); [10.25, 11.35].forEach(z => pb(9.35, 9.82, z - .02, z + .02, y, y + .72, M.dark, fi));
-  chair(9.0, 10.8, y, -Math.PI / 2, fi); tableLamp(9.65, 11.2, y + .76, fi);
-  toilet(4.3, 13.05, y, Math.PI, fi);
-  rb(3.68, 4.15, 10.2, 11.0, y, y + .82, .02, M.cab, fi); rb(3.66, 4.2, 10.17, 11.03, y + .82, y + .86, .01, M.ceramic, fi);
-  pb(4.4, 4.42, 9.8, 11.2, y, y + 2.0, M.rail, fi);
+  makeBed(6.1, 7.9, 7.2, 2.1, y, M.duvet2, fi); rb(5.2, 8.2, 4.2, 6.4, y, y + .012, .005, M.rug, fi);
+  armchair(7.9, 4.0, y, Math.PI / 2 + .5, fi); rb(4.55, 5.0, 4.3, 5.7, y, y + .85, .02, M.wood2, fi); plant(8.15, 6.9, y, 1, fi);
+  pb(4.55, 6.4, 9.25, 9.6, y, y + 2.1, M.wood2, fi); pb(4.55, 6.4, 9.2, 9.25, y + 1.2, y + 1.23, M.steel, fi);  // walk-in shelving + rail
+  makeBed(.6, 2.2, 12.85, 2.1, y, M.duvet3, fi); rb(2.45, 3.03, 11.0, 12.4, y, y + 2.1, .02, M.cab, fi);
+  makeBed(6.4, 8.0, 12.85, 2.1, y, M.duvet1, fi); plant(5.75, 12.5, y, .9, fi);
+  pb(7.85, 8.42, 10.0, 11.2, y + .72, y + .76, M.wood2, fi); [10.05, 11.15].forEach(z => pb(7.9, 8.37, z - .02, z + .02, y, y + .72, M.dark, fi));
+  chair(7.55, 10.6, y, -Math.PI / 2, fi); tableLamp(8.2, 11.0, y + .76, fi);
+  toilet(3.55, 12.55, y, Math.PI, fi);
+  rb(4.45, 5.3, 12.4, 12.85, y, y + .82, .02, M.cab, fi); rb(4.42, 5.33, 12.37, 12.88, y + .82, y + .86, .01, M.ceramic, fi);
   plant(4.2, 4.0, y, .9, fi); armchair(3.7, 5.4, y, Math.PI / 2, fi);
   [['Master bedroom', 6.8, 4.6], ['Balcony', 4.0, 2.9], ['Open to living below', 1.5, 5.4], ['Hallway', 3.6, 6.6],
-   ['Walk-in closet + bath', 7.8, 8.4], ['Bedroom 1', 1.9, 10.6], ['Bath', 4.3, 11.5], ['Bedroom 2', 7.4, 10.6], ['Stair', 2.2, 8.2]]
+   ['Walk-in closet', 5.5, 8.6], ['Bath', 7.5, 8.6], ['Bedroom 1', 1.6, 10.4], ['Bath', 4.2, 12.3], ['Bedroom 2', 6.6, 10.5], ['Stair', 2.2, 8.2]]
    .forEach(([t, x, z]) => lab(t, x, z, f2 + 1.5, L2, fi));
 }
 
@@ -564,24 +566,24 @@ const k = .289, rx0 = 4.4, ry0 = 6.95 - .2 * k;
 const ry = px => ry0 + (px - rx0) * k;
 {
   const g = G.mod = new THREE.Group(); G.roof.add(g); const sh = G.shed = new THREE.Group(); g.add(sh);
-  pb(.1, 10.05, 2.6, 13.6, 6.1, 6.3, M.slab, g);                       // flat roof slab + front eave
+  pb(.1, 8.65, 2.6, 13.1, 6.1, 6.3, M.slab, g);                       // flat roof slab + front eave
   [1.0, 2.5, 4.0].forEach(x => pb(x - .08, x + .08, 2.85, 3.0, 6.07, 6.1, M.lamp, g)); // eave downlights
-  pb(.1, 5.0, 2.6, 2.8, 6.3, 7.0, M.wall, g); pb(.1, 5.0, 13.4, 13.6, 6.3, 7.0, M.wall, g); // parapets
-  pb(.1, .3, 2.6, 13.6, 6.3, 7.0, M.wall, g); pb(4.8, 5.0, 2.6, 13.6, 6.3, 7.0, M.wall, g);
-  pb(.06, 5.04, 2.56, 2.84, 7.0, 7.05, M.grey, g); pb(.06, 5.04, 13.36, 13.64, 7.0, 7.05, M.grey, g); pb(.06, .34, 2.56, 13.64, 7.0, 7.05, M.grey, g);
+  pb(.1, 5.0, 2.6, 2.8, 6.3, 7.0, M.wall, g); pb(.1, 5.0, 12.9, 13.1, 6.3, 7.0, M.wall, g); // parapets
+  pb(.1, .3, 2.6, 13.1, 6.3, 7.0, M.wall, g); pb(4.8, 5.0, 2.6, 13.1, 6.3, 7.0, M.wall, g);
+  pb(.06, 5.04, 2.56, 2.84, 7.0, 7.05, M.grey, g); pb(.06, 5.04, 12.86, 13.14, 7.0, 7.05, M.grey, g); pb(.06, .34, 2.56, 13.14, 7.0, 7.05, M.grey, g);
   // clerestory infill under the mono-slope roof
   const trap = py => {
-    const s = new THREE.Shape(), pts = [[5.0, 6.3], [9.95, 6.3], [9.95, ry(9.95)], [5.0, ry(5.0)]];
+    const s = new THREE.Shape(), pts = [[5.0, 6.3], [8.5, 6.3], [8.5, ry(8.5)], [5.0, ry(5.0)]];
     s.moveTo(X(pts[0][0]), pts[0][1]); pts.slice(1).forEach(p => s.lineTo(X(p[0]), p[1]));
     const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, {depth: .15, bevelEnabled: false}), M.wall);
     m.position.z = Z(py) - .075; m.castShadow = m.receiveShadow = true; sh.add(m);
   };
-  trap(3.3); trap(13.4);
-  pb(9.87, 10.03, 3.3, 13.4, 6.3, ry(9.95), M.wall, sh);
-  pb(5.5, 9.6, 3.2, 3.23, 6.5, 6.85, M.glass, sh); pb(5.5, 9.6, 3.19, 3.24, 6.48, 6.5, M.frame, sh); // clerestory strip
+  trap(3.3); trap(12.9);
+  pb(8.42, 8.58, 3.3, 12.9, 6.3, ry(8.5), M.wall, sh);
+  pb(5.5, 8.2, 3.2, 3.23, 6.5, 6.85, M.glass, sh); pb(5.5, 8.2, 3.19, 3.24, 6.48, 6.5, M.frame, sh); // clerestory strip
   // mono-slope roof: metal over timber soffit
-  const ang = Math.atan(k), L = (10.4 - rx0) / Math.cos(ang), d = 14.0 - 1.6;
-  const rg = new THREE.Group(); rg.position.set(X(rx0), ry0, Z((1.6 + 14.0) / 2)); rg.rotation.z = ang; sh.add(rg);
+  const ang = Math.atan(k), L = (8.95 - rx0) / Math.cos(ang), d = 13.5 - 1.6;
+  const rg = new THREE.Group(); rg.position.set(X(rx0), ry0, Z((1.6 + 13.5) / 2)); rg.rotation.z = ang; sh.add(rg);
   const bx = (h, yy, m) => { const me = new THREE.Mesh(new THREE.BoxGeometry(L, h, d), m); me.position.set(L / 2, yy, 0); me.castShadow = me.receiveShadow = true; rg.add(me); };
   bx(.14, .07, M.soffit); bx(.09, .185, M.roof);
   const seam = new THREE.BoxGeometry(L, .04, .035);
@@ -700,7 +702,7 @@ function shell(polys, g) {
   faces(polys.map(P => P.map(q => q.clone().add(new THREE.Vector3(0, -.14, 0)))), M.ssoffit, g);
 }
 function roofFor(s, g) {
-  const x1 = .25, x2 = 9.95, z1 = 3.3, z2 = 13.4, b = 6.1, t = Math.tan(s.pitch * Math.PI / 180), ov = s.ov, e = b - ov * t, xm = (x1 + x2) / 2, zm = (z1 + z2) / 2;
+  const x1 = .25, x2 = 8.5, z1 = 3.3, z2 = 12.9, b = 6.1, t = Math.tan(s.pitch * Math.PI / 180), ov = s.ov, e = b - ov * t, xm = (x1 + x2) / 2, zm = (z1 + z2) / 2;
   if (s.roof === 'hip') {
     const w = (x2 - x1) / 2, h = w * t, A = W3(x1 - ov, e, z1 - ov), B = W3(x2 + ov, e, z1 - ov), C = W3(x2 + ov, e, z2 + ov), D = W3(x1 - ov, e, z2 + ov), R1 = W3(xm, b + h, z1 + w), R2 = W3(xm, b + h, z2 - w);
     shell([[A, B, R1], [C, D, R2], [B, C, R2, R1], [D, A, R1, R2]], g); return {h, t};
@@ -738,18 +740,18 @@ Object.entries(STY).forEach(([k, s]) => {
            [W3(c + .85, top - .05, zf - .25), W3(c, top + .62, zf - .25), W3(c, top + .62, zf + 2.4), W3(c + .85, top - .05, zf + 2.4)]], g);
     faces([[W3(c - .65, top, zf), W3(c + .65, top, zf), W3(c, top + .55, zf)]], M.wall, g);
   });
-  if (k === 'cra') [[.25 - s.ov / 2, 1], [9.95 + s.ov / 2, -1]].forEach(([x, sg]) => {   // exposed rafter tails
+  if (k === 'cra') [[.25 - s.ov / 2, 1], [8.5 + s.ov / 2, -1]].forEach(([x, sg]) => {   // exposed rafter tails
     const e = 6.1 - s.ov * r.t;
-    for (let z = 3.3 - s.ov + .2; z < 13.4 + s.ov - .1; z += .6) {
+    for (let z = 3.3 - s.ov + .2; z < 12.9 + s.ov - .1; z += .6) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(s.ov, .14, .07), M.ssoffit);
       m.position.set(X(x), (e + 6.1) / 2 - .2, Z(z)); m.rotation.z = sg * Math.atan(r.t); m.castShadow = true; g.add(m);
     }
   });
   if (k === 'tud') {   // half-timbered front gable
-    const b = 6.1, xm = 5.1, w = 4.85, yg = x => b + r.h * (1 - Math.abs(x - xm) / w), z = 3.26, yc = b + r.h * .45;
-    [xm - 3.4, xm - 1.7, xm, xm + 1.7, xm + 3.4].forEach(x => pb(x - .07, x + .07, z - .04, z, b, yg(x) - .1, M.timber, g));
-    pb(xm - w * .55, xm + w * .55, z - .04, z, yc - .07, yc + .07, M.timber, g); pb(.25, 9.95, z - .04, z, b, b + .14, M.timber, g);
-    brace(xm - 1.7, b + .14, xm - .3, yc - .07, z, g); brace(xm + 1.7, b + .14, xm + .3, yc - .07, z, g);
+    const b = 6.1, xm = 4.375, w = 4.125, yg = x => b + r.h * (1 - Math.abs(x - xm) / w), z = 3.26, yc = b + r.h * .45;
+    [xm - 2.9, xm - 1.45, xm, xm + 1.45, xm + 2.9].forEach(x => pb(x - .07, x + .07, z - .04, z, b, yg(x) - .1, M.timber, g));
+    pb(xm - w * .55, xm + w * .55, z - .04, z, yc - .07, yc + .07, M.timber, g); pb(.25, 8.5, z - .04, z, b, b + .14, M.timber, g);
+    brace(xm - 1.45, b + .14, xm - .3, yc - .07, z, g); brace(xm + 1.45, b + .14, xm + .3, yc - .07, z, g);
   }
 });
 // style details that sit on the walls
@@ -758,10 +760,10 @@ function fg(k, lvl) { F[k] = F[k] || {}; if (!F[k][lvl]) { const g = new THREE.G
 {
   const shut = (a, b, face, y0, y1, g) => { pb(a, b, face - .05, face - .01, y0, y1, M.shutter, g); for (let y = y0 + .1; y < y1 - .08; y += .15) pb(a + .03, b - .03, face - .07, face - .05, y, y + .03, M.shutter, g); };
   shut(.27, .62, 3.725, .75, 2.85, fg('shutters', 'gf')); shut(2.98, 3.33, 3.725, .75, 2.85, fg('shutters', 'gf'));
-  shut(5.27, 5.5, 3.225, 3.8, 5.8, fg('shutters', 'f2')); shut(7.9, 8.3, 3.225, 3.8, 5.8, fg('shutters', 'f2'));
+  shut(5.0, 5.33, 3.225, 3.8, 5.8, fg('shutters', 'f2')); shut(7.77, 8.1, 3.225, 3.8, 5.8, fg('shutters', 'f2'));
   const fbox = (a, b, face, y, g) => { pb(a, b, face - .28, face, y - .22, y, M.trim, g);
     for (let x = a + .12; x < b - .05; x += .2) { const f = new THREE.Mesh(BLOBS[(x * 10 | 0) % 4], rnd() > .4 ? M.flower : M.leaf3); f.position.set(X(x), y + .06, Z(face - .14)); f.scale.set(.13, .11, .12); g.add(f); } };
-  fbox(5.5, 7.9, 3.225, 3.75, fg('boxes', 'f2')); fbox(.55, 2.6, 3.575, 3.55, fg('boxes', 'f2')); fbox(.65, 2.95, 3.725, .7, fg('boxes', 'gf'));
+  fbox(5.35, 7.75, 3.225, 3.75, fg('boxes', 'f2')); fbox(.55, 2.6, 3.575, 3.55, fg('boxes', 'f2')); fbox(.65, 2.95, 3.725, .7, fg('boxes', 'gf'));
   [[4.45, .35, .2], [9.85, .35, .2], [2.95, 2.75, .15]].forEach(([x, z, r]) => {
     const g = fg('round', 'gf');
     cyl(x, z, r * .85, r, .2, 2.95, M.trim, g, 20); pb(x - r - .08, x + r + .08, z - r - .08, z + r + .08, 0, .2, M.trim, g); pb(x - r - .06, x + r + .06, z - r - .06, z + r + .06, 2.95, 3.1, M.trim, g);
@@ -772,26 +774,26 @@ function fg(k, lvl) { F[k] = F[k] || {}; if (!F[k][lvl]) { const g = new THREE.G
   });
   [['stoneBase', M.baseStone], ['brickBase', M.baseBrick]].forEach(([k, m]) => { const g = fg(k, 'gf'), t = .75;
     [[.2, 3.38], [4.32, 4.5]].forEach(([a, b]) => pb(a, b, 3.68, 3.725, 0, t, m, g));
-    pb(4.525, 4.565, 3.8, 7.4, 0, t, m, g);
+    pb(4.525, 4.565, 3.8, 5.5, 0, t, m, g);
     [[.2, 4.7], [5.5, 7.9]].forEach(([a, b]) => pb(a, b, 12.975, 13.02, 0, t, m, g)); });
   const arc = (cx, w, head, face, g) => { const m = new THREE.Mesh(new THREE.TorusGeometry(w, .07, 6, 24, Math.PI / 3), M.trim);
     m.rotation.z = Math.PI / 3; m.position.set(X(cx), head - w * Math.cos(Math.PI / 6), Z(face) + .06); m.castShadow = true; g.add(m); };
   arc(1.8, 2.3, 2.85, 3.725, fg('arches', 'gf')); arc(3.85, .9, 2.7, 3.725, fg('arches', 'gf'));
-  arc(6.7, 2.4, 5.8, 3.225, fg('arches', 'f2')); arc(3.625, 1.35, 5.7, 3.225, fg('arches', 'f2')); arc(1.575, 2.05, 5.85, 3.575, fg('arches', 'f2'));
+  arc(6.55, 2.3, 5.8, 3.225, fg('arches', 'f2')); arc(3.625, 1.35, 5.7, 3.225, fg('arches', 'f2')); arc(1.575, 2.05, 5.85, 3.575, fg('arches', 'f2'));
   { const g = fg('iron', 'f2');
-    for (let x = 2.86; x < 5.28; x += .12) pb(x, x + .02, 2.59, 2.61, 3.3, 4.3, M.iron, g);
-    for (let z = 2.7; z < 3.3; z += .12) { pb(2.79, 2.81, z, z + .02, 3.3, 4.3, M.iron, g); pb(5.29, 5.31, z, z + .02, 3.3, 4.3, M.iron, g); }
-    pb(2.78, 5.32, 2.57, 2.63, 4.3, 4.36, M.iron, g); }
+    for (let x = 2.86; x < 4.42; x += .12) pb(x, x + .02, 1.89, 1.91, 3.3, 4.3, M.iron, g);
+    for (let z = 2.0; z < 3.3; z += .12) { pb(2.79, 2.81, z, z + .02, 3.3, 4.3, M.iron, g); pb(4.44, 4.46, z, z + .02, 3.3, 4.3, M.iron, g); }
+    pb(2.78, 4.47, 1.87, 1.93, 4.3, 4.36, M.iron, g); }
   { const g = fg('timber', 'f2'), z = 3.22, y = 3.3;
-    [4.5, 5.4, 8.0, 8.95, 9.9].forEach(x => pb(x - .07, x + .07, z - .04, z, y, 6.1, M.timber, g));
-    pb(4.45, 9.95, z - .04, z, y, y + .14, M.timber, g); pb(4.45, 9.95, z - .04, z, 5.85, 5.99, M.timber, g);
-    brace(8.07, y + .14, 8.88, 5.85, z, g); brace(9.83, y + .14, 9.02, 5.85, z, g);
+    [4.5, 5.3, 7.85, 8.45].forEach(x => pb(x - .07, x + .07, z - .04, z, y, 6.1, M.timber, g));
+    pb(4.45, 8.5, z - .04, z, y, y + .14, M.timber, g); pb(4.45, 8.5, z - .04, z, 5.85, 5.99, M.timber, g);
+    brace(7.92, y + .14, 8.12, 5.85, z, g); brace(8.38, y + .14, 8.18, 5.85, z, g);
     [.32, 2.73].forEach(x => pb(x - .07, x + .07, 3.53, 3.57, y, 6.1, M.timber, g)); pb(.25, 2.8, 3.53, 3.57, y, y + .14, M.timber, g); pb(.25, 2.8, 3.53, 3.57, 5.9, 6.04, M.timber, g); }
-  { const g = fg('steel', 'f2'); pb(2.8, 9.95, 3.16, 3.22, 3.08, 3.36, M.iron, g); pb(.25, 2.8, 3.51, 3.57, 3.08, 3.36, M.iron, g);
-    pb(.05, 10.1, 2.5, 2.62, 6.92, 7.08, M.iron, fg('steel', 'roof')); }
+  { const g = fg('steel', 'f2'); pb(2.8, 8.5, 3.16, 3.22, 3.08, 3.36, M.iron, g); pb(.25, 2.8, 3.51, 3.57, 3.08, 3.36, M.iron, g);
+    pb(.05, 8.7, 2.5, 2.62, 6.92, 7.08, M.iron, fg('steel', 'roof')); }
   { const g = fg('flatp', 'roof');
-    pb(5.0, 10.05, 2.6, 2.8, 6.3, 7.0, M.wall, g); pb(5.0, 10.05, 13.4, 13.6, 6.3, 7.0, M.wall, g); pb(9.85, 10.05, 2.6, 13.6, 6.3, 7.0, M.wall, g);
-    pb(4.96, 10.09, 2.56, 2.84, 7.0, 7.05, M.grey, g); pb(4.96, 10.09, 13.36, 13.64, 7.0, 7.05, M.grey, g); pb(9.81, 10.09, 2.56, 13.64, 7.0, 7.05, M.grey, g); }
+    pb(5.0, 8.65, 2.6, 2.8, 6.3, 7.0, M.wall, g); pb(5.0, 8.65, 12.9, 13.1, 6.3, 7.0, M.wall, g); pb(8.45, 8.65, 2.6, 13.1, 6.3, 7.0, M.wall, g);
+    pb(4.96, 8.69, 2.56, 2.84, 7.0, 7.05, M.grey, g); pb(4.96, 8.69, 12.86, 13.14, 7.0, 7.05, M.grey, g); pb(8.41, 8.69, 2.56, 13.14, 7.0, 7.05, M.grey, g); }
   shell([[W3(5.25, 3.45, -.15), W3(10.15, 3.45, -.15), W3(10.15, 4.3, 3.3), W3(5.25, 4.3, 3.3)]], fg('lean', 's2'));
 }
 const trellis = facade.find(f => f.g.parent === G.mod).g;
@@ -816,7 +818,7 @@ sun.castShadow = true; sun.shadow.mapSize.set(TOUCH ? 1024 : 2048, TOUCH ? 1024 
 Object.assign(sun.shadow.camera, {left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 90});
 sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
 scene.add(sun, sun.target);
-const inner = [[2, 2.4, 5.5], [6, 2.4, 9], [6.3, 2.4, 11.5], [2.2, 2.4, 11.2], [6.5, 5.5, 5], [1.5, 5.5, 5.5], [2, 5.5, 11.5], [7.6, 5.5, 11.5], [3.8, 2.6, 3.2], [7, 2.7, 2]]
+const inner = [[2, 2.4, 5.5], [6, 2.4, 7.5], [6.3, 2.4, 11.5], [2.2, 2.4, 11.2], [6.5, 5.5, 5], [1.5, 5.5, 5.5], [2, 5.5, 11.5], [7.6, 5.5, 11.5], [3.8, 2.6, 3.2], [7, 2.7, 2]]
   .map(([x, y, z]) => { const l = new THREE.PointLight(0xffc98a, 0, 9, 2); l.position.set(X(x), y, Z(z)); scene.add(l); return l; });
 
 const state = {view: 'ext', scheme: '2c', time: 9.5};
@@ -920,7 +922,7 @@ const TOUR = [
   {p: PP(9.4, 1.6, -2.2), t: PP(6.4, 2.0, 5), c: 'Two-car garage under the cantilevered second-floor slab'},
   {p: PP(1.2, 5.8, -3.6), t: PP(4.2, 4.6, 3.2), c: 'Balcony with glass railing beside the stone-clad pier'},
   {p: PP(2.2, 1.6, 7.0), t: PP(1.5, 3.4, 3.7), c: 'Inside the living room: double-height glazing looks out to the street'},
-  {p: PP(6.3, 1.6, 7.75), t: PP(6.0, 1.1, 12.6), c: 'Dining and kitchen with nook, opening onto the lanai'},
+  {p: PP(6.3, 1.6, 5.9), t: PP(6.0, 1.1, 12.6), c: 'Dining and kitchen with nook, opening onto the lanai'},
   {p: [-6, 21, 16], t: [0, 1.5, .5], v: 'gf', c: 'Ground floor: living, dining, kitchen, den, bath, lanai and garage'},
   {p: [6, 20, 15], t: [0, 3, .5], v: 'f2', c: 'Second floor: master suite with walk-in closet, bedrooms 1 and 2, shared bath'},
   {p: [15, 12, -22], t: [0, 3, 0], v: 'ext', c: 'From the rear: the single-slope roof rises over the garage side'},
