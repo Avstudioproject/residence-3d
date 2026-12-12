@@ -646,16 +646,16 @@ Object.assign(M, {
 const STY = {
   orig: {n: 'Your design (2-C)', d: 'The scheme as drawn: stone pier, timber slats, flat parapet roof and a single-slope roof.', roof: 'modern', acc: '2c', wall: ['#f1efe9']},
   orig1: {n: 'Your design (1-C)', d: 'Perspective scheme 1-C: plain render, a steel trellis on the parapet and no stone.', roof: 'modern', acc: '1c', wall: ['#f1efe9']},
-  min: {n: 'Minimalist', d: 'Pure white volumes, a flat roof all round, slim frames and no ornament.', roof: 'flat', acc: '1c', wall: ['#f7f6f3', 'stucco'], frame: '#5b5e61', door: '#e4dfd6', f: ['flatp']},
-  con: {n: 'Contemporary', d: 'Clean lines and big glass in concrete-grey render, with timber and steel accents.', roof: 'modern', acc: '2c', wall: ['#d4d4d0', 'stucco'], frame: '#1e2022', mroof: '#33363a', mat: {clad: 3}},
-  mid: {n: 'Midcentury modern', d: 'A low-pitched roof with deep overhangs, warm vertical boards and a bold front door.', roof: 'gableZ', pitch: 9, ov: 1.3, roofT: 'metal', roofc: '#6b625a', soffit: '#a0703f', acc: '1c', wall: ['#e9dcc3', 'vsiding'], frame: '#2b2d2f', door: '#c2632f'},
+  min: {n: 'Minimalist', d: 'Pure white volumes, a flat roof all round, slim black frames and no ornament.', roof: 'flat', acc: '1c', wall: ['#fbfaf7', 'stucco'], frame: '#141516', door: '#141516', mroof: '#e8e8e6', f: ['flatp']},
+  con: {n: 'Contemporary', d: 'Clean lines and big glass in concrete-grey render, with timber and steel accents.', roof: 'modern', acc: '2c', wall: ['#7d8084', 'stucco'], frame: '#121314', door: '#b07a4a', mroof: '#232527', mat: {clad: 3, wood: 0}},
+  mid: {n: 'Midcentury modern', d: 'A low-pitched roof with deep overhangs, warm vertical boards and a bold front door.', roof: 'gableZ', pitch: 9, ov: 1.3, roofT: 'metal', roofc: '#3b3632', soffit: '#9a6435', acc: '1c', wall: ['#a86f43', 'vsiding'], frame: '#1d1e20', door: '#e0782c'},
   ind: {n: 'Industrial', d: 'Exposed brick, black steel frames and bands, and a flat roof.', roof: 'flat', acc: '1c', wall: ['#ffffff', 'brick'], frame: '#151617', door: '#2b2d2f', f: ['flatp', 'steel']},
-  cot: {n: 'Cottage', d: 'A steep pitched roof with dormers and chimney, painted siding, shutters and flower boxes.', roof: 'gableX', pitch: 38, ov: .45, roofT: 'shingle', roofc: '#6f625a', acc: '1c', wall: ['#c3d2db', 'siding'], frame: '#f4f2ec', door: '#7a3b3b', shutter: '#f4f2ec', f: ['shutters', 'boxes', 'lean'], chim: [1.2, 11.6, 11.0, 'brick']},
-  col: {n: 'Colonial', d: 'A side-gabled roof, white clapboard, black shutters and classical round columns.', roof: 'gableX', pitch: 32, ov: .35, roofT: 'shingle', roofc: '#3b3e44', acc: '1c', wall: ['#f4f3ee', 'siding'], frame: '#f4f3ee', door: '#2c3e2d', shutter: '#1f2326', f: ['shutters', 'round', 'lean'], chim: [1.2, 11.6, 10.2, 'brick']},
-  med: {n: 'Mediterranean', d: 'Warm stucco, arched openings, a wrought-iron balcony and a low terracotta tile roof.', roof: 'hip', pitch: 22, ov: .55, roofT: 'tile', acc: '1c', wall: ['#ead2ae', 'stucco'], frame: '#3a2a20', door: '#6b3f22', f: ['arches', 'iron', 'lean']},
-  cra: {n: 'Craftsman', d: 'A low gable with wide eaves and exposed rafter tails, tapered columns on stone bases.', roof: 'gableZ', pitch: 24, ov: .9, roofT: 'shingle', roofc: '#5c4a3a', soffit: '#7b5536', acc: '1c', wall: ['#8e9b7d', 'siding'], frame: '#efe7d4', door: '#7a4a28', f: ['taper', 'stoneBase', 'lean']},
-  ran: {n: 'Ranch', d: 'A long, low hip roof with wide eaves and a brick base. A true ranch is single-storey; this keeps your two-storey plan.', roof: 'hip', pitch: 16, ov: 1.0, roofT: 'shingle', roofc: '#5b5147', acc: '1c', wall: ['#e4d8c4', 'siding'], frame: '#f2efe8', door: '#5a3b26', f: ['brickBase', 'lean']},
-  tud: {n: 'Tudor', d: 'A steep front gable, dark half-timbering over cream render, a stone base and a tall chimney.', roof: 'gableZ', pitch: 48, ov: .4, roofT: 'slate', acc: '1c', wall: ['#efe6d2', 'stucco'], frame: '#2a211b', door: '#4a2e1c', f: ['timber', 'stoneBase', 'lean'], chim: [1.2, 11.0, 9.3, 'stone']}
+  cot: {n: 'Cottage', d: 'A steep pitched roof with dormers and chimney, painted siding, shutters and flower boxes.', roof: 'gableX', pitch: 38, ov: .45, roofT: 'shingle', roofc: '#5e4a40', acc: '1c', wall: ['#7fa6c4', 'siding'], frame: '#f4f2ec', door: '#b33a3a', shutter: '#f4f2ec', f: ['shutters', 'boxes', 'lean'], chim: [1.2, 11.6, 11.0, 'brick']},
+  col: {n: 'Colonial', d: 'A side-gabled roof, white clapboard, black shutters and classical round columns.', roof: 'gableX', pitch: 32, ov: .35, roofT: 'shingle', roofc: '#2a2c31', acc: '1c', wall: ['#e2c46e', 'siding'], frame: '#f4f3ee', door: '#1f3a28', shutter: '#1d2a22', f: ['shutters', 'round', 'lean'], chim: [1.2, 11.6, 10.2, 'brick']},
+  med: {n: 'Mediterranean', d: 'Warm stucco, arched openings, a wrought-iron balcony and a low terracotta tile roof.', roof: 'hip', pitch: 22, ov: .55, roofT: 'tile', acc: '1c', wall: ['#e3a868', 'stucco'], frame: '#2e1f16', door: '#5a3019', f: ['arches', 'iron', 'lean']},
+  cra: {n: 'Craftsman', d: 'A low gable with wide eaves and exposed rafter tails, tapered columns on stone bases.', roof: 'gableZ', pitch: 24, ov: .9, roofT: 'shingle', roofc: '#3d3129', soffit: '#6e4529', acc: '1c', wall: ['#56684a', 'siding'], frame: '#efe7d4', door: '#8a3f1f', f: ['taper', 'stoneBase', 'lean']},
+  ran: {n: 'Ranch', d: 'A long, low hip roof with wide eaves and a brick base. A true ranch is single-storey; this keeps your two-storey plan.', roof: 'hip', pitch: 16, ov: 1.0, roofT: 'shingle', roofc: '#4a3e35', acc: '1c', wall: ['#a3825e', 'siding'], frame: '#f2efe8', door: '#2f4a5e', f: ['brickBase', 'lean']},
+  tud: {n: 'Tudor', d: 'A steep front gable, dark half-timbering over cream render, a stone base and a tall chimney.', roof: 'gableZ', pitch: 48, ov: .4, roofT: 'slate', acc: '1c', wall: ['#efe3c8', 'stucco'], frame: '#221a14', door: '#4a2e1c', roofc: '#8b95a3', f: ['timber', 'stoneBase', 'lean'], chim: [1.2, 11.0, 9.3, 'stone']}
 };
 const W3 = (px, y, py) => new THREE.Vector3(X(px), y, Z(py));
 function faces(polys, m, g) {
@@ -810,11 +810,11 @@ function setTime(hr) {
   skyU.top.value.copy(SKY.nTop).lerp(SKY.dTop, day).lerp(SKY.sTop, warm * .55);
   skyU.bot.value.copy(SKY.nBot).lerp(SKY.dBot, day).lerp(SKY.sBot, warm * .85);
   scene.fog.color.copy(skyU.bot.value); V.style.background = '#' + skyU.bot.value.getHexString();
-  mats.forEach(m => m.envMapIntensity = .12 + .5 * day);
+  mats.forEach(m => m.envMapIntensity = .1 + .38 * day);
   M.glass.emissiveIntensity = .85 * glow; M.glass.opacity = .38 + .24 * glow; M.glass.envMapIntensity = .4 + 1.2 * day;
   M.lamp.emissiveIntensity = .2 + 2.4 * glow; M.shade.emissiveIntensity = 1.4 * glow;
   inner.forEach(l => l.intensity = 1.15 * glow); streetL.forEach(l => l.intensity = 1.6 * glow);
-  renderer.toneMappingExposure = .92 + .25 * (1 - day);
+  renderer.toneMappingExposure = .84 + .25 * (1 - day);
   const hh = Math.floor(hr), mm = Math.round((hr - hh) * 60);
   tod.textContent = hh + ':' + String(mm).padStart(2, '0');
   document.getElementById('time').value = hr;
@@ -934,11 +934,11 @@ function tourTick(now) {
 // ---------- materials ----------
 const CLAD = {stone: M.stone.map, slate: ctex(256, 256, slateDraw, 1, 5), brick: ctex(256, 256, brickDraw, 1, 7), conc: null};
 const MAT = [
-  {k: 'wall', n: 'Walls', o: [['White', '#f1efe9'], ['Warm beige', '#e3d3bc'], ['Light grey', '#cdd0ce'], ['Sage', '#b8c3aa'], ['Charcoal', '#55585b']]},
+  {k: 'wall', n: 'Walls', o: [['White', '#f1efe9'], ['Warm beige', '#e3d3bc'], ['Light grey', '#cdd0ce'], ['Sage', '#b8c3aa'], ['Charcoal', '#55585b'], ['Terracotta', '#b5603c'], ['Navy', '#2e3f57'], ['Black', '#232426'], ['Ochre', '#c9953f'], ['Olive', '#66704a']]},
   {k: 'clad', n: 'Feature pier', o: [['Stacked stone', '#8a7d6c', 'stone'], ['Slate', '#4b4f55', 'slate'], ['Brick', '#9a4a35', 'brick'], ['Concrete', '#a7a6a1', 'conc']]},
-  {k: 'wood', n: 'Timber slats', o: [['Teak', '#9c6b42'], ['Walnut', '#5e3f2a'], ['Light oak', '#c9a478'], ['Black', '#2b2d2f']]},
-  {k: 'roof', n: 'Roof', o: [['Charcoal', '#40454b'], ['Terracotta', '#8e3b2e'], ['Forest', '#3e5a46'], ['Silver', '#a9adb1']]},
-  {k: 'frame', n: 'Window frames', o: [['Black', '#26282a'], ['White', '#eeeeec'], ['Bronze', '#6b5640']]},
+  {k: 'wood', n: 'Timber slats', o: [['Teak', '#9c6b42'], ['Walnut', '#5e3f2a'], ['Light oak', '#c9a478'], ['Black', '#2b2d2f'], ['Red cedar', '#8a4a2c']]},
+  {k: 'roof', n: 'Roof', o: [['Charcoal', '#40454b'], ['Terracotta', '#8e3b2e'], ['Forest', '#3e5a46'], ['Silver', '#a9adb1'], ['Black', '#1e2022'], ['Navy', '#2c3e58']]},
+  {k: 'frame', n: 'Window frames', o: [['Black', '#26282a'], ['White', '#eeeeec'], ['Bronze', '#6b5640'], ['Dark grey', '#4a4d50']]},
   {k: 'soffit', n: 'Roof underside', o: [['Timber', '#8d6a4a'], ['White', '#e9e7e1'], ['Charcoal', '#3a3d40']]}
 ];
 const PRESETS = [
@@ -946,7 +946,10 @@ const PRESETS = [
   ['Tropical warm', {wall: 1, clad: 0, wood: 2, roof: 1, frame: 2, soffit: 0}],
   ['Monochrome', {wall: 2, clad: 3, wood: 3, roof: 0, frame: 0, soffit: 2}],
   ['Earthy', {wall: 3, clad: 2, wood: 1, roof: 2, frame: 2, soffit: 0}],
-  ['Dark modern', {wall: 4, clad: 1, wood: 2, roof: 3, frame: 0, soffit: 0}]
+  ['Dark modern', {wall: 4, clad: 1, wood: 2, roof: 3, frame: 0, soffit: 0}],
+  ['Black and timber', {wall: 7, clad: 3, wood: 0, roof: 4, frame: 0, soffit: 0}],
+  ['Navy and white', {wall: 6, clad: 3, wood: 2, roof: 4, frame: 1, soffit: 1}],
+  ['Terracotta villa', {wall: 5, clad: 0, wood: 1, roof: 1, frame: 2, soffit: 0}]
 ];
 const MATT = {wall: M.wall, wood: M.wood, roof: M.roof, frame: M.frame, soffit: M.soffit};
 const pick = {};
