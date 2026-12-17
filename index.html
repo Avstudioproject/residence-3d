@@ -741,7 +741,7 @@ const fill = (a, b, c, d, y, n, kinds) => { for (let i = 0; i < n; i++) { const 
   for (let i = 0; i < pp.count; i++) { v.fromBufferAttribute(pp, i); v.multiplyScalar(1 + .16 * Math.sin(v.x * 6.3) * Math.cos(v.y * 5.1) + .1 * Math.sin(v.z * 8.7 + v.x * 2)); pp.setXYZ(i, v.x, v.y, v.z); }
   geo.computeVertexNormals();
   for (let i = 0; i < 190; i++) {
-    let x, z; do { x = (rnd() - .5) * 120; z = (rnd() - .5) * 110 - 12; } while (Math.abs(x) < 16 && z > -15 && z < 26 || (z > 9 && z < 24));
+    let x, z; do { x = (rnd() - .5) * 160; z = (rnd() - .5) * 150 - 12; } while (Math.abs(x) < 27 && z > -27 && z < 32 || (z > 9 && z < 24));
     const k = 1.5 + rnd() * 1.6;
     for (let j = 0; j < 7; j++) { const b = new THREE.Mesh(geo, fm[(rnd() * 3) | 0]);
       b.position.set(x + (rnd() - .5) * k * 1.4, k * (1.4 + rnd() * 1.6), z + (rnd() - .5) * k * 1.4); b.scale.set(k, k * (.8 + rnd() * .4), k); b.receiveShadow = true; G.site.add(b); }
